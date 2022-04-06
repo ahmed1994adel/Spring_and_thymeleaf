@@ -1,0 +1,100 @@
+<html lang="en" xmlns:th="http://www.thymeleaf.org" style="zoom: 90%;">
+
+<head>
+
+    <title>Encoding Form</title>
+    <link rel="icon" href="images/icon.png" type="image/x-icon">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/form.css">
+    <link rel="stylesheet" href="css/navbar.css">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css"
+          integrity="sha384-/Y6pD6FV/Vv2HJnA6t+vslU6fwYXjCFtcEpHbNJ0lyAFsXTsjBbfaDjzALeQsN6M" crossorigin="anonymous">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar navbar-dark bg-dark">
+    <a class="navbar-brand" th:href="@{/form}">
+        <img src="images/logo.png" id="icon" alt="User Icon" style="height: 40px;"/>
+    </a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+
+
+            <li class="nav-item" style="right:25px;position:absolute;top: 15px;">
+                <a th:href="@{/logout}" class="btn btn-info btn-lg">
+                    <span class="gg-log-out"></span>
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+</nav>
+<br>
+<br>
+
+
+
+<div class="container-fluid body-content center">
+    <form style="background-color: whitesmoke">
+        <br>
+        <legend>
+            <center>
+                <h2><b>Test Form</b></h2>
+            </center>
+        </legend>
+        <br>
+        <hr>
+        <br>
+
+        <br>
+    </form>
+
+</div>
+
+<br>
+
+<div class="loader"></div>
+
+<div class="container">
+    <form th:action="@{/encode}" method="post" th:object="${items}">
+
+        <label for="id">Content Id</label>
+        <input type="text" id="id" name="contentId" placeholder="Your id.." th:field="*{contentId}">
+
+        <label for="name">Folder Name</label>
+<!--        <input type="text" id="name" name="folderName" placeholder="Your folder name.." th:field="*{folderName}">-->
+        <select  id="name" th:field="*{folderName}">-->
+            <option th:each="p : ${listExtentions}" th:value="${p}" th:text="${p}"/>
+        </select>
+
+        <br>
+        <br>
+        <input type="submit" value="Submit">
+
+    </form>
+</div>
+
+
+<hr/>
+
+<div class="container-fluid body-content center">
+    <footer>
+        <p>&copy; 2022 | Test System</p>
+    </footer>
+</div>
+
+
+</body>
+
+</html>
